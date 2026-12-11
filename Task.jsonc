@@ -1,0 +1,164 @@
+{
+  "type": "object",
+  "name": "Task",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Moment o\u00f9 la t\u00e2che a \u00e9t\u00e9 coch\u00e9e \u2014 elle reste affich\u00e9e 45 minutes dans la section Termin\u00e9e"
+    },
+    "list_id": {
+      "type": "string",
+      "description": "Liste \u00e0 laquelle la t\u00e2che appartient"
+    },
+    "assignee_id": {
+      "type": "string"
+    },
+    "assignee_name": {
+      "type": "string"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pair_key": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date limite, YYYY-MM-DD"
+    },
+    "store": {
+      "type": "string",
+      "description": "\u00c9picerie o\u00f9 acheter cet article \u2014 les articles sont regroup\u00e9s par magasin"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Article d'\u00e9picerie dont l'ingr\u00e9dient et la quantit\u00e9 ont \u00e9t\u00e9 confirm\u00e9s"
+    },
+    "ingredient": {
+      "type": "string",
+      "description": "Nom confirm\u00e9 de l'ingr\u00e9dient \u2014 c'est lui qui s'affiche dans la liste d'\u00e9picerie"
+    },
+    "quantity": {
+      "type": "string",
+      "description": "Quantit\u00e9 confirm\u00e9e de l'ingr\u00e9dient \u2014 affich\u00e9e sous le nom"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file_uri": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "calendar_event_id": {
+      "type": "string",
+      "description": "\u00c9v\u00e9nement Google Calendar cr\u00e9\u00e9 pour cette \u00e9ch\u00e9ance"
+    },
+    "calendar_id": {
+      "type": "string",
+      "description": "Calendrier Google choisi pour cette \u00e9ch\u00e9ance"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.members": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.members": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.members": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.members": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  },
+  "required": []
+}

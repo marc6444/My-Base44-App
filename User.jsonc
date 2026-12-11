@@ -1,0 +1,84 @@
+{
+  "type": "object",
+  "name": "User",
+  "properties": {
+    "calendar_id": {
+      "type": "string",
+      "description": "Calendar chosen while using the app on your own"
+    },
+    "calendar_name": {
+      "type": "string"
+    },
+    "done_delay_minutes": {
+      "type": "number",
+      "description": "Combien de minutes une t\u00e2che coch\u00e9e reste affich\u00e9e dans la section Termin\u00e9e"
+    },
+    "join_attempt_count": {
+      "type": "number",
+      "description": "Codes d'invitation erron\u00e9s essay\u00e9s dans la fen\u00eatre en cours"
+    },
+    "join_attempt_window": {
+      "type": "string",
+      "format": "date-time",
+      "description": "D\u00e9but de la fen\u00eatre de comptage des codes erron\u00e9s"
+    },
+    "flyers_last_search": {
+      "type": "object",
+      "description": "Derni\u00e8re recherche de circulaires, gard\u00e9e sur le compte pour la revoir et comparer les rabais sans la relancer",
+      "properties": {
+        "at": {
+          "type": "string",
+          "description": "Moment de la recherche"
+        },
+        "week": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            }
+          }
+        },
+        "flyers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "store": {
+                "type": "string"
+              },
+              "flyerName": {
+                "type": "string"
+              },
+              "validFrom": {
+                "type": "string"
+              },
+              "validTo": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "deals": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

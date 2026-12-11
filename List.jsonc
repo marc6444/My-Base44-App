@@ -1,0 +1,171 @@
+{
+  "type": "object",
+  "name": "List",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Nom de la liste, modifiable"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Personne qui a cr\u00e9\u00e9 la liste et peut la partager ou la supprimer"
+    },
+    "shared": {
+      "type": "boolean",
+      "default": false,
+      "description": "La liste est partag\u00e9e avec d'autres personnes"
+    },
+    "invite_code": {
+      "type": "string",
+      "description": "Code pour rejoindre cette liste partag\u00e9e"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "member_colors": {
+      "type": "array",
+      "description": "Couleur d'affichage choisie pour chaque collaborateur",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "store_colors": {
+      "type": "array",
+      "description": "Couleur d'affichage choisie pour chaque magasin de la liste d'\u00e9picerie",
+      "items": {
+        "type": "object",
+        "properties": {
+          "store": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pair_key": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "description": "Type de liste \u2014 \u00ab grocery \u00bb pour la liste d'\u00e9picerie, dont les articles sont regroup\u00e9s par magasin"
+    },
+    "section_order": {
+      "type": "array",
+      "description": "Ordre des sections du tableau (\"__unassigned\" puis les identifiants des collaborateurs)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deals_at": {
+      "type": "string",
+      "description": "Moment de la derni\u00e8re recherche de rabais par ingr\u00e9dient"
+    },
+    "deals": {
+      "type": "array",
+      "description": "Rabais trouv\u00e9s \u00e0 la derni\u00e8re recherche \u2014 conserv\u00e9s jusqu'\u00e0 la prochaine",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Produit (t\u00e2che) concern\u00e9"
+          },
+          "store": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string"
+          },
+          "flyerName": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "validTo": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.members": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.members": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.members": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.members": {
+            "$in": [
+              "{{user.id}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  },
+  "required": []
+}

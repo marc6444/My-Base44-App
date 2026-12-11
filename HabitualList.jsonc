@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "name": "HabitualList",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Nom de la liste habituelle (ex. M\u00e9nage, Valise)"
+    },
+    "items": {
+      "type": "array",
+      "description": "\u00c9l\u00e9ments standards propos\u00e9s \u00e0 piocher",
+      "items": {
+        "type": "string"
+      }
+    },
+    "with_quantity": {
+      "type": "boolean",
+      "default": false,
+      "description": "Proposer une quantit\u00e9 quand un \u00e9l\u00e9ment est pioch\u00e9 (ex. Lait \u00d72)"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Personne qui poss\u00e8de et peut modifier cette liste habituelle"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "name": "DealShot",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Lien de la circulaire et prix \u2014 une capture d\u00e9j\u00e0 prise est r\u00e9utilis\u00e9e"
+    },
+    "url": {
+      "type": "string",
+      "description": "Page de la circulaire captur\u00e9e"
+    },
+    "price": {
+      "type": "string",
+      "description": "Prix encadr\u00e9 par la capture"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Capture priv\u00e9e du prix"
+    },
+    "exact": {
+      "type": "boolean",
+      "default": true,
+      "description": "La capture encadre le prix lui-m\u00eame \u2014 sinon elle montre la page du circulaire"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Personne qui a demand\u00e9 la capture \u2014 sert au plafond quotidien"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  },
+  "required": []
+}
