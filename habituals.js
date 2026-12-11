@@ -1,0 +1,88 @@
+// Listes standards proposées à la maison : on pioche les éléments dont on a besoin
+// et ils sont ajoutés comme des tâches normales dans une liste.
+export const HABITUAL_LISTS = [
+  {
+    id: "menage",
+    title: "Ménage",
+    items: [
+      "Passe l'aspirateur",
+      "Nettoyer la salle de bain",
+      "Changer les draps",
+      "Faire la lessive",
+      "Ranger le salon",
+      "Nettoyer les vitres",
+      "Sortir les poubelles",
+      "Changer les torchons",
+    ],
+  },
+  {
+    id: "courses",
+    title: "Courses",
+    items: [
+      "Lait",
+      "Pain",
+      "Œufs",
+      "Café",
+      "Fruits et légumes",
+      "Pâtes et riz",
+      "Produits ménagers",
+      "Papier toilette",
+    ],
+  },
+  {
+    id: "valise",
+    title: "Valise",
+    items: [
+      "Chargeurs",
+      "Trousse de toilette",
+      "Médicaments",
+      "Vêtements de rechange",
+      "Documents et billets",
+      "Maillot de bain",
+      "Linge sale",
+      "Boucles d'oreilles",
+    ],
+  },
+  {
+    id: "soir",
+    title: "Routine du soir",
+    items: [
+      "Préparer le dîner",
+      "Faire la vaisselle",
+      "Préparer les affaires de demain",
+      "Charger les appareils",
+      "Fermer la cuisine",
+      "Éteindre les lumières",
+      "Lire dix minutes",
+      "Sortir les poubelles",
+    ],
+  },
+  {
+    id: "demenagement",
+    title: "Déménagement",
+    items: [
+      "Changer l'adresse",
+      "Résilier internet",
+      "Trier les cartons",
+      "Prévenir le syndic",
+      "Changer l'assurance",
+      "Nettoyer l'ancien logement",
+      "Réserver le camion",
+      "Relever les compteurs",
+    ],
+  },
+  {
+    id: "voiture",
+    title: "Entretien voiture",
+    items: [
+      "Gonfler les pneus",
+      "Vérifier l'huile",
+      "Laver la voiture",
+      "Nettoyer le pare-brise",
+      "Ranger le coffre",
+      "Vérifier l'assurance",
+      "Contrôler les pneus d'hiver",
+      "Prendre rendez-vous au garage",
+    ],
+  },
+];
